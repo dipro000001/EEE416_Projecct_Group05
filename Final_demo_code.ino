@@ -120,12 +120,12 @@ void loop()
 
   // Auto mode: light
   if (!manualControl) {
-    digitalWrite(RelayPin, temperature < 33 ? LOW : HIGH);
+    digitalWrite(RelayPin, temperature < 35 ? LOW : HIGH);
   }
 
   // Auto mode: fan
   if (!manualFanControl) {
-    digitalWrite(FanPin, temperature > 33 ? LOW : HIGH);
+    digitalWrite(FanPin, temperature > 35 ? LOW : HIGH);
   }
 
   // Auto or manual mode: pump
@@ -208,7 +208,7 @@ BLYNK_WRITE(V4) {
   manualControl = param.asInt();
   if (!manualControl) {
     float temperature = dht.readTemperature();
-    digitalWrite(RelayPin, temperature < 33 ? LOW : HIGH);
+    digitalWrite(RelayPin, temperature < 35 ? LOW : HIGH);
   }
 }
 
@@ -222,7 +222,7 @@ BLYNK_WRITE(V6) {
   manualFanControl = param.asInt();
   if (!manualFanControl) {
     float temperature = dht.readTemperature();
-    digitalWrite(FanPin, temperature > 33 ? LOW : HIGH);
+    digitalWrite(FanPin, temperature > 35 ? LOW : HIGH);
   }
 }
 
